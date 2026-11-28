@@ -6,11 +6,11 @@ include "../outpost-oberon/audio_data.smolt"
 
 var MUSIC_WIP = "
 # bass
-$10 d5s50r3  PW64~0F1C100,C50,C30
+$10 q3 d5s50r3  PW64~0F1C100,C50,C30
 
 # lead
-$20 d4s40r3  PW128w3~0,20Y3y24,120w-3
-$21 d4s40r16 PW128w3~0,20Y3y24,120w-3
+$20 q2 d4s40r3  PW128w3~0,20Y3y24,120w-3
+$21 q2 d4s40r16 PW128w3~0,20Y3y24,120w-3
 
 @0| # drums
 @1| # bass
@@ -18,20 +18,20 @@ $21 d4s40r16 PW128w3~0,20Y3y24,120w-3
 
 
 
-$0
+$0 q1
 
-@0 s6 q1 i0
+@0 s6 i0
 | c,,,,c,,,,c,,,,c,,,,
 
 
-@1 s6 q3 o2 i10
+@1 s6 o2 i10
 d,d,d,d,d,d,d,d, d,d,d,d,d,d,d,d,
 c,c,c,c,c,c,c,c, c,c,c,c,c,c,c,c,
 <a+,a+,a+,a+,a+,a+,a+,a+, a+,a+,a+,a+,a+,a+,a+,a+,>
 c,c,c,c,c,c,c,c, c,c,c,c,c,c,c,c,
 
 @2
-s6 q2 o4 i20
+s6 o4 i20
 ,,,,,,<a>,,d,,e,,f,,a,,
 g,,,a,,,f,,g,,,,f,,e,,
 g,,,,,,f,e,j21d,,,,,,,,
@@ -40,7 +40,7 @@ g,,,,,,f,e,j21d,,,,,,,,
 
 ##################
 
-@1 s6 q3 o2 i10
+@1 s6 o2 i10
 d,d,d,d,d,d,d,d, d,d,d,d,d,d,d,d,
 e,e,e,e,e,e,e,e, e,e,e,e,e,e,e,e,
 g,g,g,g,g,g,g,g, g,g,g,g,g,g,g,g,
@@ -49,7 +49,7 @@ a,a,a,a,a,a,a,a, a,a,a,a,a,a,a,a,
 a,a,a,a,a,a,a,a, a,a,a,a,a,a,a,a,
 
 @2
-s6 q2 o4 i20
+s6 o4 i20
 ,,,,,,<a>,,*100f,,,a,,,d',, c',,,g,,=,>f*40g,,,,e,,,c,,,
 j21d,,,,,,,, ,,,,,,,, ,,,,,,,, =,,,,f,,,s3g,f,s6
 j21e,,,,,,,, ,,,,,,,, ,,,,,,,, =,,,,,,,,
