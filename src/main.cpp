@@ -73,6 +73,8 @@ SDL_Renderer*    renderer;
 SDL_Texture*     sprites;
 SDL_Texture*     canvas; // SCREEN_W x SCREEN_H render target, scaled to the window
 std::string      save_path;
+FILE*            sound_log;   // --log-sound: every sound()/filter() call
+int32_t          sound_log_frame;
 
 
 
@@ -92,6 +94,7 @@ void interrupt(int32_t n) {
             v.vol   = mem.sound.vol;
             v.wave  = mem.sound.wave;
         }
+        if (sound_log) fprintf(sound_log, "%d sound %d %d %d %d %d\n", sound_log_frame, i, mem.sound.pitch, mem.sound.pw, mem.sound.vol, mem.sound.wave);
     }
     else if (n == INT_FILTER) {
         int32_t i = mem.filter.i;
@@ -99,6 +102,7 @@ void interrupt(int32_t n) {
             voice_inputs[i].filter = mem.filter.mode;
             voice_inputs[i].cutoff = mem.filter.cutoff;
         }
+        if (sound_log) fprintf(sound_log, "%d filter %d %d %d\n", sound_log_frame, i, mem.filter.mode, mem.filter.cutoff);
     }
     else if (n == INT_PRINT) {
         for (int32_t addr = mem.print.msg; addr >= 0 && addr < VM::MEM_SIZE; ++addr) {
@@ -179,11 +183,16 @@ int main(int argc, char** argv) {
         std::string arg = argv[i];
         if (arg == "--once") once = true;
         else if (arg == "--record" && i + 1 < argc) record_path = argv[++i];
+        else if (arg == "--log-sound" && i + 1 < argc) {
+            sound_log = fopen(argv[++i], "w");
+            if (!sound_log) bad = true;
+            else setvbuf(sound_log, nullptr, _IOLBF, 0);   // whole lines, also when killed
+        }
         else if (dir.empty()) dir = arg;
         else bad = true;
     }
     if (bad || dir.empty()) {
-        printf("usage: %s [--once] [--record out.wav] app-dir\n", argv[0]);
+        printf("usage: %s [--once] [--record out.wav] [--log-sound out.txt] app-dir\n", argv[0]);
         return 1;
     }
 
@@ -289,6 +298,7 @@ int main(int argc, char** argv) {
         SDL_SetRenderTarget(renderer, canvas);
         SDL_RenderClear(renderer);
         vm.run(interrupt);
+        ++sound_log_frame;
         apu.next_frame(voice_inputs);
         voice_inputs = {};
         if (take_screenshot) {

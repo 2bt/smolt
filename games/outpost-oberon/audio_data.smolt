@@ -87,16 +87,16 @@ $35 d4 s20 r3 N=94,PW160w20~0
 %4 i5c,i30c,c',c,i6c,i30c,c,i5c,   i30c',i5c,i31c,c,i6c,i31c',c,i5c,   i5c,i30c,c',c,i6c,i30c,c,i5c,   i30c',i5c,i31c,c,i6c,i31c',c,i5c,
 %5 i5c,i30c,c',c,i6c,i30c,c,i5c,   i30c',i5c,i31c,c,i6c,i31c',c,i5c,   i5c,i30c,c',c,i6c,i30c,c,i5c,   i30c',i5c,i31c,c,i5c,c,c,c,
 
-# intro drums, half a bar
-%8 c,c',c,c,c,c',c,c',     c,c,c',c,c',c',c,c',
+# intro drums
+%8 c,c',c,c,c,c',c,c',     c,c,c',c,c',c',c,c',   c,c',c,c,c,c',c,c',     c,c,c',c,c',c',c,c',
 
 # chords, lead (two bars)
 %10 q10 i10g,i11g,g,g,,i10g,i11g,i10g,i11g,,g,,g,7g,,14g,,  i10g,i11g,g,g,,i12f,i10g,, ,,,,,,=,,
 %9 q2 i20 <g+>*60c,<g>,d+,d, =,c,,,= ,c,f,d+,d,=,d+,=, f-*40g,f,d+,7d,,14  d+,d,c,7<f,,g>, ,14,,,,,,=,
 c,<g>,d+,d, =,c,,,= ,c,f,d+,d,=,d+,=,   f-*40g,f,d+,7d,,14  d+,d,c,7d+,,g, ,14,,,,,=,,
 
-# arpeggio, half a bar
-%6 i21 c,<c>,d+,d+,c,f,f,c,g,c,c,c,<c,f,g,a+>,
+# arpeggio
+%6 i21 c,<c>,d+,d+,c,f,f,c,g,c,c,c,<c,f,g,a+>,   c,<c>,d+,d+,c,f,f,c,g,c,c,c,<c,f,g,a+>,
 
 # part 3 lead, two bars
 %7 s14i33 c---*40c,,,,=,i34<g>,c,d, c*30d+,,7 c*30d+,14,7c*30d+,14
@@ -114,9 +114,9 @@ i0 <g>,*3c,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
 c,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
 @1 i3
 ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
-p8 p8
-p8 p8
-p8 p8
+p8
+p8
+p8
 @2 o3 i4
 ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
 ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
@@ -162,13 +162,13 @@ p3 p3
 @2 s7 o4
 i13c,,c,,,c,,c,,,c,,,i14c,,,    i13c,,i15c,,,i13c,,c,,,c,,,i14c,,,
 i13c,,c,,,c,,c,,,c,,,i14c,,,    i13c,,i15c,,,c,,c,,,c,,,i14c,,,
-p6 p6
-p6 p6
-p6 p6
-p6 p6
+p6
+p6
+p6
+p6
 
-p6 p6
-p6 p6
+p6
+p6
 
 
 # part 3
@@ -186,13 +186,13 @@ p4 t5 p5 t0 p4 t5 p5 t0
 p4 t-5 p5 t0 p4 t5 p5 t0
 
 @2 o4 s7
-p6 p6
-p6 p6
+p6
+p6
 p7
 i35 d+,7c,d+,f,g,d+,f,c,g,f,g,d+,g,d,f,c,   d+,c,d+,f,g,d+,f,c,g,f,g,d+,g,d,f,c,
 i35 c,d,d+,f,d+,f,g,f,c,d,d+,f,d+,f,g,f,    d+,f,d+,f,g,f,g,c',d+,f,d+,f,g,f,g,c',
-p6 p6
-p6 p6
+p6
+p6
 p7
 "
 
