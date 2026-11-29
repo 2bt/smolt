@@ -34,7 +34,7 @@ struct AudioVoice:
     quant       # q: music only, release this many frames before the next note
     priority    # sfx only: see audio_play_sfx
 
-# one row of a track, up to ','. note, porta and jump are per row, the rest carries over
+# one row of a track, up to ','. note, porta, jump and length are per row, the rest carries over
 struct AudioRow:
     note
     porta_start
@@ -44,7 +44,8 @@ struct AudioRow:
     octave
     transpose   # t: semitones added to every note
     volume
-    wait
+    wait        # s: frames per row
+    length      # this row's frames: n of ,n, else wait
 
 struct AudioTrack:
     index
@@ -243,7 +244,7 @@ func audio_track_read_row(t: AudioTrack*) int:
                 t.ret = t.pos
                 t.pos = audio_patterns[i]
         elif c == ',':
-            r.wait = audio_read_num(t.pos) ?: r.wait
+            r.length = audio_read_num(t.pos) ?: r.wait   # ,n: this row only
             return true
         elif t.ret:
             # end of a pattern: back to where it was played
@@ -271,7 +272,7 @@ func audio_track_update(t: AudioTrack*):
         if t.wait == v.quant and n.note != AUDIO_NOTE_EMPTY and n.porta_speed == 0: v.env = AUDIO_ENV_RELEASE
         if t.wait <= 0:
             t.row  = t.next
-            t.wait = n.wait
+            t.wait = n.length
             if n.note >= 0:
                 t.pitch_target = n.note * 64
                 if n.porta_start >= 0 or n.porta_speed == 0:
