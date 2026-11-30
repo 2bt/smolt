@@ -22,7 +22,7 @@ struct AudioVoice:
     vol
     wave
     filter      # 1 LP | 2 BP | 4 HP, 0 = dry
-    cutoff      # 0..1023
+    cutoff      # 0..1023 (C n: n * 4, like W)
     cutoff_rate
     pitch       # 1/8 semitones
     abs_pitch   # music only: ignore the note pitch
@@ -174,7 +174,7 @@ func audio_voice_update(v: AudioVoice*):
                 elif c == 'P': v.wave      = WAVE_PULSE
                 elif c == 'N': v.wave      = WAVE_NOISE
                 elif c == 'F': v.filter    = audio_read_num(v.pos)
-                elif c == 'C': v.cutoff    = audio_read_num(v.pos)
+                elif c == 'C': v.cutoff    = audio_read_num(v.pos) * 4
                 elif c == 'q': v.quant     = audio_read_num(v.pos)
                 elif c == 'c': v.cutoff_rate = audio_read_num(v.pos)
                 elif c == '=' or c == '~':

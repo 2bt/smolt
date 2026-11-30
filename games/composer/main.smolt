@@ -6,7 +6,7 @@ include "../outpost-oberon/audio_data.smolt"
 
 var MUSIC_WIP = "
 # bass
-$10 q3 d5s50r3  PW64~0F1C100,C50,C30
+$10 q3 d5s50r3  PW64~0F1C25,C12,C8
 
 # lead
 $20 q2 d4s40r3  PW128w3~0,20Y3y24,120w-3
