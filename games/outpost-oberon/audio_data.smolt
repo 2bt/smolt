@@ -50,150 +50,80 @@ var SFX_GAME_OVER = "
 
 
 var MUSIC_TITLE = "
-#$0 s64 r3 N=77,PW100w2~0,180w-2
-$0 q2 s64 r3 F4C175 N=77,F1C100 PW100w2~0,180w-2
-$1 q2 s64 r1 F4C175 N=77,F1C100c-20 PW30w10~0
-$3 q3 v40d20r2 N=94,PW128w2~0
-
-# thunder, kick, snare
-$4 q2 d15v80 N=66,|PW128=35,,T,=38,v10,,,v80
-$5 q3 v70 s64r2 N=66,PW128=38,=35,T=32,=30,
-$6 q3 v70 s64d20 N=66,PW128=42,=38,N=66,P=35,
-
-# chords and lead
-$10 q10 d8s40r8 N=94,S|~7,,~0,,~3,,
-$11 q10 d8s40r8 N=94,S|~8,,~0,,~5,,
-$12 q10 d8s40r8 N=94,S|~7,,~0,,~4,,
-$20 q2 d7s50r11 N=94,PW50w20~0,10Y2y20,30Y8
-
+$0 q2 s64 r3 F4C175 N=77,F1C100 PW100w2~0,180w-2c-1,180c5   # Bass
+$1 q2 s64 r1 F4C175 N=77,F1C100c-20 PW30w10~0   # Bass2
+$2 q2 d15v80 N=66,|PW128=35,,T,=38,v10,,,v80   # Boom Echo
+$3 q3 v70 s64r2 N=66,PW128=38,=35,T=32,=30,   # Kick
+$4 q3 v70 s64d20 N=66,PW128=42,=38,N=66,P=35,   # Snare
+$5 q3 v40d20r2 N=94,PW128w2~0   # Beep
+$10 q3 d8s40r8 N=94,S|~7,,~0,,~3,,   # Arp 703
+$11 q3 d8s40r8 N=94,S|~8,,~0,,~5,,   # Arp 805
+$12 q3 d8s40r8 N=94,S|~7,,~0,,~4,,   # Arp 704
 $13 q2 d15r2 N=94,S|~3,~7,~12,~7,~3,~0,~-5,~0,
 $14 q2 d15r2 N=94,S|~3,~7,~10,~7,~3,~-2,~-5,~0,
 $15 q2 d15r2 N=94,S|~2,~7,~10,~7,~2,~-2,~-5,~0,
+$20 q2 d7s50r11 N=94,PW50w20~0,10Y2y20,30Y8,w-20|,51w20,51w-20   # Lead
 $21 q2 d10r3 N=94,PW128w20~0
-$30 q3 d20r3 N=94,PW128w20~0
-$31 q3 d20r3 N=94,PW128w20~7,,~0
-$33 q2 sd12 s48 r10 N=94,PW128w20~0,10Y4,20
-$34 q2 d12r10 N=94,PW128w20~0,10Y4,20
-$35 q2 d4 s20 r3 N=94,PW160w20~0
+$23 q3 d20r3 N=94,PW128w20~0
+$24 q3 d20r3 N=94,PW128w20~7,,~0
+$25 q2 sd12 s48 r10 N=94,PW128w20~0,10Y4,15w-20,50w20
+$26 q2 d12r10 N=94,PW128w20~0,10Y4,20
+$27 q2 d4 s20 r3 N=94,PW160w20~0,18w-20
 
-# patterns: a bar each, unless noted; t transposes the ones in c
-# bass
-%0 c,,c',c,c,c,c--,c--',     c,c,c',c,c--,c--',c',c,   c,c',c,c,c',c,c,c',     c,c',c,c,c--,c--,c,c',
+%0 o1 i0 s7 g,*3>c,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
+%1 o4 ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
+%2 o2 i0 c,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
+%3 o2 i1 c,,>c,<c,c,c,<a+,>a+, c,c,>c,<c,<a+,>a+,>c,<c, c,>c,<c,c,>c,<c,c,>c, <c,>c,<c,c,<a+,a+,>c,>c,
+%4 o4 s7 ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
+%5 o3 i5 c,>c,<c,c,c,>c,<c,>c, <c,c,>c,<c,>c,c,<c,>c, <c,>c,<c,c,c,>c,<c,>c, <c,c,>c,<c,>c,c,<c,>c,
+%6 o3 i3 c,i5 c,>c,<c,i4 c,i5 >c,<c,>c, i3 <c,i5 c,>c,<c,i4 c,i5 >c,<c,i3 c, c,i5 c,>c,<c,i4 c,i5 >c,<c,>c, i3 <c,i5 c,>c,<c,i4 c,i5 >c,<c,>c,
+%7 o2 i3 g,i5 g,>g,<g,i4 g,i5 >g,<g,>g, i3 <g,i5 g,>g,<g,i4 g,i5 >g,<g,i3 g, g,i5 g,>g,<g,i4 g,i5 >g,<g,>g, i3 <g,i5 g,>g,<g,i4 g,g,g,g,
+%8 o3 i3 c,i5 c,>c,<c,i3 c,i5 >c,<c,>c, i3 <c,i5 c,>c,<c,i3 c,i5 >c,<c,i3 c, c,i5 c,>c,<c,i3 c,i5 >c,<c,>c, i3 <c,i4 c,c,c,c,i5 >c,i4 <c,c,
+%9 o3 i3 c,i23 c,>c,<c,i4 c,i23 c,c,i3 c, i23 >c,i3 <c,i24 c,c,i4 c,i24 >c,<c,i3 c, c,i23 c,>c,<c,i4 c,i23 c,c,i3 c, i23 >c,i3 <c,i24 c,c,i4 c,i24 >c,<c,i3 c,
+%10 o3 i3 c,i23 c,>c,<c,i4 c,i23 c,c,i3 c, i23 >c,i3 <c,i24 c,c,i4 c,i24 >c,<c,i3 c, c,i23 c,>c,<c,i4 c,i23 c,c,i3 c, i23 >c,i3 <c,i24 c,c,i3 c,c,c,c,
+%11 o3 i2 c,,,,,,,, ,,,,,,c,c, c,,,,,,,, ,,,,,,c,c,
+%12 o3 i2 c,,,,,,,, ,,,,,,c,c, c,,,,,,,, c,,,c,,c,,c,
+%13 o4 =,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
+%14 o4 i10 g,=,i11 g,=,g,=,g,, ,=,i10 g,=,i11 g,=,i10 g,=, i11 g,,,=,g,,,=, g,g,,=,g,,,=,
+%15 o4 i10 g,=,i11 g,=,g,=,g,, ,=,i12 f,=,i10 g,,,, ,,,,,,,, ,,,,=,,,,
+%16 o4 i20 <g+*60>c,,<g,,>d+,,d,, =,,c,,,,,, =,,c,,f,,d+,, d,,=,,d+,,=,,
+%17 o4 i20 e*40g,,f,,d+,d,,, d+,,d,,c,<f,,g, ,,,,,,,, ,,,,,,=,,
+%18 o4 i20 c,,<g,,>d+,,d,, =,,c,,,,,, =,,c,,f,,d+,, d,,=,,d+,,=,,
+%19 o4 i20 e*40g,,f,,d+,d,,, d+,,d,,c,d+,,g, ,,,,,,,, ,,,,=,,,,
+%20 o4 i10 g,=,i11 g,=,g,=,g,, ,=,i12 f,,,=,i11 g,, ,=,i10 g,,,,,, ,,,,=,,,,
+%21 o4 i13 c,,c,,,c,,c, ,,c,,,i14 c,,, i13 c,,i15 c,,,i13 c,,c, ,,c,,,i14 c,,,
+%22 o4 i13 c,,c,,,c,,c, ,,c,,,i14 c,,, i13 c,,i15 c,,,c,,c, ,,c,,,i14 c,,,
+%23 o4 i21 c,<c,>d+,d+,c,f,f,c, g,c,c,c,<c,f,g,a+, >c,<c,>d+,d+,c,f,f,c, g,c,c,c,<c,f,g,a+,
+%24 o4 i25 <a*40>c,,,,,,,, =,,i26 <g,,>c,,d,, c*30d+,,,c*30d+,,,c*30d+,, c*30d+,,,d+,,,<a*30>c,,
+%25 o4 i25 d,,,,,,,, ,,,,,,,, i27 d,,d,,d,,d,d, ,,d,,,d,,,
+%26 o4 i25 <a*40>c,,,,,,,, =,,i26 <g,,>c,,d,, c*30d+,,,c*30d+,,,c*30d+,, c*30d+,,,f,,,<a*30>c,,
+%27 o4 i26 g,,f,,d+,,f,i25 c, ,,,,,,,, i27 f,,,,f,,,, f,,d+,,d,,c,,
+%28 o4 i27 d+,c,d+,f,g,d+,f,c, g,f,g,d+,g,d,f,c, d+,c,d+,f,g,d+,f,c, g,f,g,d+,g,d,f,c,
+%29 o4 i27 c,d,d+,f,d+,f,g,f, c,d,d+,f,d+,f,g,f, d+,f,d+,f,g,f,g,>c, <d+,f,d+,f,g,f,g,>c,
 
-# drums
-%1 i5c,i3c,c',c,i6c,i3c',c,c',     i5c,i3c,c',c,i6c,i3c',c,i5c,    i5c,i3c,c',c,i6c,i3c',c,c',     i5c,i3c,c',c,i6c,i3c',c,c',
-%2 i5c,i3c,c',c,i6c,i3c',c,c',     i5c,i3c,c',c,i6c,i3c',c,i5c,    i5c,i3c,c',c,i6c,i3c',c,c',     i5c,i3c,c',c,i6c,c,c,c,
-%3 i5c,i3c,c',c,i5c,i3c',c,c',     i5c,i3c,c',c,i5c,i3c',c,i5c,    i5c,i3c,c',c,i5c,i3c',c,c',     i5c,i6c,c,c,c,i3c',i6c,c,
-%4 i5c,i30c,c',c,i6c,i30c,c,i5c,   i30c',i5c,i31c,c,i6c,i31c',c,i5c,   i5c,i30c,c',c,i6c,i30c,c,i5c,   i30c',i5c,i31c,c,i6c,i31c',c,i5c,
-%5 i5c,i30c,c',c,i6c,i30c,c,i5c,   i30c',i5c,i31c,c,i6c,i31c',c,i5c,   i5c,i30c,c',c,i6c,i30c,c,i5c,   i30c',i5c,i31c,c,i5c,c,c,c,
-
-# intro drums
-%8 c,c',c,c,c,c',c,c',     c,c,c',c,c',c',c,c',   c,c',c,c,c,c',c,c',     c,c,c',c,c',c',c,c',
-
-# chords, lead (two bars)
-%10 i10g,i11g,g,g,,i10g,i11g,i10g,i11g,,g,,gs7,g,s14,g,,  i10g,i11g,g,g,,i12f,i10g,, ,,,,,,=,,
-%9 i20 <g+>*60c,<g>,d+,d, =,c,,,= ,c,f,d+,d,=,d+,=, f-*40g,f,d+s7,d,s14,  d+,d,cs7,<f,,g>, s14,,,,,,,=,
-c,<g>,d+,d, =,c,,,= ,c,f,d+,d,=,d+,=,   f-*40g,f,d+s7,d,s14,  d+,d,cs7,d+,,g, s14,,,,,,=,,
-
-# arpeggio
-%6 i21 c,<c>,d+,d+,c,f,f,c,g,c,c,c,<c,f,g,a+>,   c,<c>,d+,d+,c,f,f,c,g,c,c,c,<c,f,g,a+>,
-
-# part 3 lead, two bars
-%7 s14i33 c---*40c,,,,=,i34<g>,c,d, c*30d+,s7, c*30d+s14,s7,c*30d+s14,
-c*30d+,s7,d+s14,s7,c---*30cs14,i33ds14,,,,,,,,i35d,d,d,ds7,d,,,d,,,d,,,
-s14i33 c---*40c,,,,=,i34<g>,c,d, c*30d+,s7, c*30d+s14,s7,c*30d+s14,
-c*30d+,s7,fs14,s7,c---*30cs14,g,f,d+,fs7,i33c,s14,,,,i35f,,f,,f,d+,d,c,
-
-@0 s7 o2
-@1 s7 o3
-@2 s7 o3
-
-# intro
 @0
-i0 <g>,*3c,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
-c,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
-@1 i3
-,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
-p8
-p8
-p8
-@2 o3 i4
-,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
-,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
-c,,,,,,,, ,,,,,,c,c, c,,,,,,,, ,,,,,,c,c,
-c,,,,,,,, ,,,,,,c,c, c,,,,,,,, c,,,c,,c,,c,
+p0 p1 p2 p1 | t0 p3 p3 p3 t-5 p3
+t0 p3 t-5 p3 t-4 p3 t-7 p3 t0 p3 t-5 p3 t0 p3 t-5 p3
+t0 p3 t-5 p3 t-4 p3 t-7 p3 t0 p3 t-5 p3 t0 p3 t-5 p3
+t-4 p3 t-7 p3 t0 p3 p3 p3 p3 p3 t-5 p3
+t0 p3 t5 p3 t0 p3 t5 p3 t0 p3 t5 p3 t0 p3 t-5 p3
+t0 p3 t5 p3
 
+@1
+p4 p5 p5 p5 | t0 p6 p6 p6 p7
+p6 p7 t-4 p6 t-7 p6 t0 p6 p7 p6 p7
+p6 p7 t-4 p6 t-7 p6 t0 p6 p7 p6 p7
+t-4 p6 t-7 p6 t0 p8 p8 p9 p10 p9 t-5 p10
+t0 p9 t5 p10 t0 p9 t5 p10 t0 p9 t5 p10 t0 p9 t-5 p10
+t0 p9 t5 p10
 
-# loop start
-
-@0 | s7 i1
-p0 p0
-p0 t-5 p0 t0
-p0 t-5 p0 t-4 p0 t-7 p0 t0
-p0 t-5 p0 t0 p0 t-5 p0 t0
-p0 t-5 p0 t-4 p0 t-7 p0 t0
-
-@1 | s7
-p1 p1
-p1 t-5 p2 t0
-p1 t-5 p2 t-4 p1 t-7 p1 t0
-p1 t-5 p2 t0 p1 t-5 p2 t0
-p1 t-5 p2 t-4 p1 t-7 p1 t0
-
-@2 | s14 o4
-=,,,,,,,, ,,,,,,,, ,,,,,,,, ,,,,,,,,
-p10
-p9
-p10
-i10g,i11g,g,g,,i10g,i11g,i10g,i11g,,g,,gs7,g,s14,g,,  i10g,i11g,g,g,,i12f,,i11g,,i10g,,,,,=,,
-p9
-
-# part two
-@0 s7 i1
-p0 t-5 p0 t0
-p0 t-5 p0 t-4 p0 t-7 p0 t0
-p0 p0
-
-@1 s7
-p1 t-5 p2 t0
-p1 t-5 p2 t-4 p1 t-7 p1 t0
-p3 p3
-
-@2 s7 o4
-i13c,,c,,,c,,c,,,c,,,i14c,,,    i13c,,i15c,,,i13c,,c,,,c,,,i14c,,,
-i13c,,c,,,c,,c,,,c,,,i14c,,,    i13c,,i15c,,,c,,c,,,c,,,i14c,,,
-p6
-p6
-p6
-p6
-
-p6
-p6
-
-
-# part 3
-
-@0 s7 i1
-p0 p0
-p0 t-5 p0 t0 p0 t5 p0 t0
-p0 t5 p0 t0 p0 t5 p0 t0
-p0 t-5 p0 t0 p0 t5 p0 t0
-
-@1 s7
-p4 p5
-p4 t-5 p5 t0 p4 t5 p5 t0
-p4 t5 p5 t0 p4 t5 p5 t0
-p4 t-5 p5 t0 p4 t5 p5 t0
-
-@2 o4 s7
-p6
-p6
-p7
-i35 d+s7,c,d+,f,g,d+,f,c,g,f,g,d+,g,d,f,c,   d+,c,d+,f,g,d+,f,c,g,f,g,d+,g,d,f,c,
-i35 c,d,d+,f,d+,f,g,f,c,d,d+,f,d+,f,g,f,    d+,f,d+,f,g,f,g,c',d+,f,d+,f,g,f,g,c',
-p6
-p6
-p7
+@2
+p4 p4 p11 p12 | t0 p13 p1 p14 p15
+p16 p17 p18 p19 p14 p15 p14 p20
+p16 p17 p18 p19 p21 p22 p23 p23
+p23 p23 p23 p23 p23 p23 p24 p25
+p26 p27 p28 p29 p23 p23 p24 p25
+p26 p27
 "
 
 
